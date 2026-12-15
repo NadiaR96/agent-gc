@@ -2,3 +2,4 @@ pydantic
 psutil
 pytest
 typer
+click >=8.1.0
