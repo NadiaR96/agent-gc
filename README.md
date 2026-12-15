@@ -1,5 +1,7 @@
 # Agent-GC: Memory-Bounded Task Lifecycle Governance Engine
 
+[![CI](https://github.com/NadiaR96/agent-gc/actions/workflows/ci.yml/badge.svg)](https://github.com/NadiaR96/agent-gc/actions/workflows/ci.yml)
+
 Garbage collection for AI agents — find and remove unused or stale workflows before they become technical debt.
 
 `Agent-GC` is a lightweight, configuration-driven Command Line Interface (CLI) tool that audits task data, validates it with Pydantic, and reaps expired or stale entries using a governance boundary check. It helps enforce lifecycle hygiene for automated AI agent workflows without introducing a heavy, resource-expensive web service layer, while enforcing a strict **15MB process memory delta ceiling (Δ RSS)** per task execution.
@@ -66,6 +68,6 @@ python app/main.py --file path/to/task.json
 ### 2. High-Velocity Test Execution
 The platform uses automated contract suites to guarantee execution safety across both runtime environments and testing runner matrices:
 ```powershell
-\$env:PYTHONPATH="."
+$env:PYTHONPATH="."
 pytest -v tests/
 ```
