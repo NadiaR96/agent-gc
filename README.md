@@ -2,7 +2,7 @@
 
 Garbage collection for AI agents — find and remove unused or stale workflows before they become technical debt.
 
-`Agent-GC` is a lightweight, configuration-driven Command Line Interface (CLI) tool that audits task data, validates it with Pydantic, and reaps expired or stale entries using a governance boundary check. It helps enforce lifecycle hygiene for automated AI agent workflows without introducing a heavy, resource-expensive web service layer, while strictly maintaining an absolute **15MB physical RAM ceiling (RSS)**.
+`Agent-GC` is a lightweight, configuration-driven Command Line Interface (CLI) tool that audits task data, validates it with Pydantic, and reaps expired or stale entries using a governance boundary check. It helps enforce lifecycle hygiene for automated AI agent workflows without introducing a heavy, resource-expensive web service layer, while enforcing a strict **15MB process memory delta ceiling (Δ RSS)** per task execution.
 
 ---
 
@@ -14,14 +14,14 @@ The engine decouples core execution business logic from memory-allocation constr
 graph TD
     A[JSON Configuration Ledger] -->|Direct File Stream| B[Typer CLI Ingress Perimeter]
     B -->|Strict Data Validation Mapping| C[Pydantic Task Contract Layer]
-    C -->|Function Wrap Intercept| D["@enforce_governance_boundary (15MB Ceiling)"]
+    C -->|Function Wrap Intercept| D["@enforce_governance_boundary (15MB RSS DeltaCeiling)"]
     D -->|Isolate Memory Footprint| E[Task Reaper Evaluation Matrix]
     E -->|Evaluate TTL Expiry Status| F{Compliance Check}
     F -->|Expired: ttl_days <= 0| G[REAPED Token State]
     F -->|Valid: ttl_days > 0| H[RETAINED Token State]
     G -->|Function Exit Hook| I[psutil Kernel Sampling]
     H -->|Function Exit Hook| I
-    I -->|RAM > 15MB: Trigger Eviction| J[Forced Cyclic Garbage Collection]
+    I -->|RSS Delta> 15MB: Trigger Eviction| J[Forced Cyclic Garbage Collection]
     I -->|Harvest Zombies / Clear Descriptors| K[Zombie Process Reaper]
     J -->|Flush Heap Allocations| L[Stabilized Log Stream Output]
     K -->|Reap Orphan Subshells| L
